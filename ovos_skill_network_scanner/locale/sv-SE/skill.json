@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-network-scanner.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-network-scanner",
+  "package_name": "ovos-skill-network-scanner",
+  "pip_spec": "ovos-skill-network-scanner",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Nätverksskanner",
+  "description": "Vad som finns på ditt nätverk, vem som är hemma och om internet fungerar. Allt stannar på ditt eget nätverk.",
+  "examples": [
+    "Skanna nätverket",
+    "Är skrivaren på nätverket?",
+    "Vem är hemma?",
+    "Är mamma hemma?",
+    "Är internet nere?"
+  ],
+  "tags": [
+    "network",
+    "presence",
+    "internet",
+    "home",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-network-scanner/main/icon.png"
+}

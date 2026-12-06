@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "eskaneatu sarea", "lang": "eu-ES", "intent_label": "scan.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "inprimagailua sarean dago", "lang": "eu-ES", "intent_label": "find.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "nor dago etxean", "lang": "eu-ES", "intent_label": "who_home.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "ama etxean dago", "lang": "eu-ES", "intent_label": "is_home.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "internet erori da", "lang": "eu-ES", "intent_label": "internet.intent"}

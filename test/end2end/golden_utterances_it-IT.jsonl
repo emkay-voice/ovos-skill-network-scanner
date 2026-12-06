@@ -1,0 +1,5 @@
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "scansiona la rete", "lang": "it-IT", "intent_label": "scan.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "la stampante è sulla rete", "lang": "it-IT", "intent_label": "find.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "chi è a casa", "lang": "it-IT", "intent_label": "who_home.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "mamma è a casa", "lang": "it-IT", "intent_label": "is_home.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "internet è giù", "lang": "it-IT", "intent_label": "internet.intent"}

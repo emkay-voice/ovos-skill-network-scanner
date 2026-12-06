@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-skill-network-scanner"
+version = "0.1.0a1"
+description = "What is on your network, who is home and whether the internet works - by voice, and said out loud when it happens. Everything stays on your own network"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "network", "presence", "who-is-home", "internet", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Networking :: Monitoring",
+    "Topic :: Home Automation",
+]
+# the looking itself: ovos-PHAL-plugin-network-scanner, where the network is
+dependencies = [
+    "ovos-workshop>=0.0.15,<10.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "ovos-bus-client"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-skill-network-scanner"
+Issues = "https://github.com/emkay-voice/ovos-skill-network-scanner/issues"
+Contract = "https://github.com/emkay-voice/ovos-PHAL-plugin-network-scanner/blob/main/SPEC.md"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-network-scanner/main/icon.png"
+
+[project.entry-points."opm.skill"]
+"ovos-skill-network-scanner.emkay-voice" = "ovos_skill_network_scanner:NetworkScannerSkill"
+
+[tool.setuptools]
+packages = ["ovos_skill_network_scanner"]
+
+[tool.setuptools.package-data]
+ovos_skill_network_scanner = ["locale/**/*", "settingsmeta.json"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["tests"]

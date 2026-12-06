@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Laut sagen",
+ "settings.say_arrivals": "Sagen, wenn jemand nach Hause kommt oder geht",
+ "settings.say_arrivals.hint": "Für die Geräte, denen im Kontrollpanel gefolgt wird.",
+ "settings.say_internet": "Sagen, wenn das Internet weg ist und wiederkommt"
+}

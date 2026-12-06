@@ -1,6 +1,5 @@
-{"utterance": "kan du se min printer", "lang": "da-DK", "skill_id": "ovos-skill-network-scanner.andlo", "intent_label": "check_device"}
-{"utterance": "er min router på netværket", "lang": "da-DK", "skill_id": "ovos-skill-network-scanner.andlo", "intent_label": "check_device"}
-{"utterance": "ser du en telefon", "lang": "da-DK", "skill_id": "ovos-skill-network-scanner.andlo", "intent_label": "check_device"}
-{"utterance": "scan netværket", "lang": "da-DK", "skill_id": "ovos-skill-network-scanner.andlo", "intent_label": "scan_network"}
-{"utterance": "hvad er der på mit netværk", "lang": "da-DK", "skill_id": "ovos-skill-network-scanner.andlo", "intent_label": "scan_network"}
-{"utterance": "hvad kan du se på netværket", "lang": "da-DK", "skill_id": "ovos-skill-network-scanner.andlo", "intent_label": "scan_network"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "scan netværket", "lang": "da-DK", "intent_label": "scan.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "er printeren på netværket", "lang": "da-DK", "intent_label": "find.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "hvem er hjemme", "lang": "da-DK", "intent_label": "who_home.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "er mor hjemme", "lang": "da-DK", "intent_label": "is_home.intent"}
+{"skill_id": "ovos-skill-network-scanner.emkay-voice", "utterance": "er internettet nede", "lang": "da-DK", "intent_label": "internet.intent"}

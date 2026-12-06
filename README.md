@@ -1,88 +1,68 @@
-# <img src='icon.png' card_color='#40C0DB' width='50' height='50' style='vertical-align:bottom'/> Network Scanner
+# <img src='icon.png' card_color='#2F6F4F' width='50' height='50' style='vertical-align:bottom'/> Network scanner
 
-"What's on my network?" - discovers devices on your own local network
-using two complementary, entirely local techniques. No root required,
-no cloud dependency.
+> **Concept** – an idea being tried out: built, but not yet used day to day.
+> It may change a lot, or be dropped. Not in the Emkay store yet.
 
-[![Tests](https://github.com/andlo/ovos-skill-network-scanner/actions/workflows/test.yml/badge.svg)](https://github.com/andlo/ovos-skill-network-scanner/actions/workflows/test.yml)
-[![PyPI version](https://img.shields.io/pypi/v/ovos-skill-network-scanner.svg)](https://pypi.org/project/ovos-skill-network-scanner/)
+What is on your network, who is home and whether the internet works – by
+voice, and said out loud when it happens. Everything stays on your own network.
+Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
 
-## Usage
+## Examples
+
+- *"Scan the network"* – *"I found 34 devices, among them the printer, the living room TV …"*
+- *"Is the printer on the network?"*
+- *"Who is home?"* – *"Is Mum home?"*
+- *"Is the internet down?"* – and when it is, whether it is the router or the provider
+
+## How it works
+
+The skill only asks and speaks. The looking is done by
+[ovos-PHAL-plugin-network-scanner](https://github.com/emkay-voice/ovos-PHAL-plugin-network-scanner),
+which must run on a device on your network – Emkay Home, a Raspberry Pi, a PC
+with OpenVoiceOS:
+
 ```
-"scan the network"
-"can you see my Sony TV"
-"is my printer on the network"
-"scan netværket"                (Danish)
-"kan du se min printer"         (Danish)
-```
-
-## How it finds devices
-
-**1. mDNS/Bonjour** (via `zeroconf`) - most consumer smart devices
-(Chromecast, HomeKit accessories, printers, many smart speakers)
-announce themselves on the network. Gives a clean, self-reported
-name, but only for devices that participate in mDNS - plenty of
-devices (including many robot vacuums, which talk only to a cloud
-service) never announce themselves at all, no matter how good the
-scanner is.
-
-**2. Ping sweep + ARP + MAC vendor lookup** - catches devices that
-don't announce themselves. Pings every address in the local /24
-subnet (parallelized, a few seconds), reads the OS's own ARP cache to
-get each responder's MAC address, looks up the MAC's manufacturer via
-`mac-vendor-lookup`'s bundled offline IEEE database, and tries a
-reverse-DNS lookup for a hostname. **Needs no special privileges** -
-sending a ping via the system binary and *reading* the ARP cache are
-both unprivileged operations; only actively rewriting the ARP table
-would need root, and this skill never does that.
-
-## Why both
-
-They catch different, only-partially-overlapping devices:
-- mDNS gives a clean **name**, but only for announcing devices.
-- Ping+ARP+vendor catches almost anything with an IP, but only gives
-  a **manufacturer guess** ("a Sony Corporation device") - never a
-  specific model, and even that guess can be missing entirely, since
-  many modern phones/tablets randomize their MAC address by default
-  for privacy, which breaks vendor lookup completely for those
-  devices.
-
-## A real, honest limit: you only see what announces itself
-
-If a device is genuinely silent on both fronts - no mDNS, doesn't
-respond to ping, or (rarer) has no reverse-DNS entry and an
-unrecognized/randomized MAC - it won't show up, no matter how the
-scanning is done. A robot vacuum that only talks to its manufacturer's
-cloud service is invisible to this skill, and there's no way around
-that from the local network side.
-
-## Local-subnet-only - a protocol property, not a policy
-
-mDNS multicast and ARP do not cross routers by design - both
-techniques are physically incapable of seeing anything outside this
-device's own local subnet, regardless of any code here. This is not a
-restriction imposed by this skill; it's just what these protocols do.
-
-## Known rough edge
-
-A single physical device can advertise **several different mDNS
-names** for different services on the same IP (observed during real
-testing: one machine advertised both a caching-service name and a
-separate KDE Connect ID on the same address). Since each IP here only
-keeps one name, whichever service happens to be processed last wins -
-not a stable, deterministic choice. Not fixed in this release.
-
-## Install
-```bash
-pip install ovos-skill-network-scanner
+pip install ovos-skill-network-scanner ovos-PHAL-plugin-network-scanner
 ```
 
-## Development
+A browser can't look at the network, so Emkay in a browser can't answer these
+on its own; without the plugin the skill says so.
 
-See [DEVELOPMENT.md](DEVELOPMENT.md).
+**Who is home** works from devices you choose to follow. Open **On the network**
+in the control panel, scan, press **Follow** on the phones and watches that go
+with a person, and give each the name you use ("Mum", "Sonia"). Nothing is
+followed until you do.
+
+The plugin also tells the bus when someone comes home or leaves and when the
+internet goes and comes back – so [Emkay Blocks](https://blocks.emkay.ai) can
+start from it: *when Mum comes home, say welcome and turn on the light*.
+
+## Settings
+
+In the control panel, under the skill's settings:
+
+| Setting | Default | |
+| --- | --- | --- |
+| Say when someone comes home or leaves | off | For the devices you follow. |
+| Say when the internet goes and comes back | on | And whether it is the router or the provider. |
+
+How long before someone counts as gone, the internet check and whether to be
+told about new devices are the plugin's settings, on its page **On the network**.
+
+## Languages
+
+Catalan, Danish, Dutch, English, French, Galician, German, Italian, Norwegian
+Bokmål, Portuguese (Brazil and Portugal), Spanish, Swedish and Basque. Swedish
+and Norwegian are machine translated and only loosely read through by a native
+Dane – corrections are welcome through
+[OVOS Localize](https://openvoiceos.github.io/ovos-localize/).
 
 ## Category
-**Utility**
+**Information**
 
 ## Tags
-#network #scanner #mdns #discovery #lan
+#network #presence #internet #homeautomation #emkay
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.

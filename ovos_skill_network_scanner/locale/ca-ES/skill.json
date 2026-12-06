@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-network-scanner.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-network-scanner",
+  "package_name": "ovos-skill-network-scanner",
+  "pip_spec": "ovos-skill-network-scanner",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Escàner de xarxa",
+  "description": "Què hi ha a la teva xarxa, qui és a casa i si funciona internet. Tot es queda a la teva pròpia xarxa.",
+  "examples": [
+    "Escaneja la xarxa",
+    "La impressora és a la xarxa?",
+    "Qui hi ha a casa?",
+    "És la mare a casa?",
+    "Ha caigut internet?"
+  ],
+  "tags": [
+    "network",
+    "presence",
+    "internet",
+    "home",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-network-scanner/main/icon.png"
+}

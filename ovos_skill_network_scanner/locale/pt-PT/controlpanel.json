@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Dizê-lo em voz alta",
+ "settings.say_arrivals": "Dizer quando alguém chega a casa ou sai",
+ "settings.say_arrivals.hint": "Para os dispositivos seguidos no painel de controlo.",
+ "settings.say_internet": "Dizer quando a internet vai abaixo e volta"
+}

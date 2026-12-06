@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Saying it out loud",
+ "settings.say_arrivals": "Say when someone comes home or leaves",
+ "settings.say_arrivals.hint": "For the devices followed in the control panel.",
+ "settings.say_internet": "Say when the internet goes and comes back"
+}

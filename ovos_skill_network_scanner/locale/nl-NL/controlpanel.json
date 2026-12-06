@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Hardop zeggen",
+ "settings.say_arrivals": "Zeggen wanneer iemand thuiskomt of weggaat",
+ "settings.say_arrivals.hint": "Voor de apparaten die in het configuratiescherm gevolgd worden.",
+ "settings.say_internet": "Zeggen wanneer het internet wegvalt en terugkomt"
+}

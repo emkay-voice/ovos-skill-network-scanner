@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Decirlo en voz alta",
+ "settings.say_arrivals": "Avisar cuando alguien llega a casa o se va",
+ "settings.say_arrivals.hint": "Para los dispositivos que se siguen en el panel de control.",
+ "settings.say_internet": "Avisar cuando internet se va y vuelve"
+}

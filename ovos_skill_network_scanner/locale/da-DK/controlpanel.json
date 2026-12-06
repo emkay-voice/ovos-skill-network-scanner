@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Sig det højt",
+ "settings.say_arrivals": "Sig når nogen kommer hjem eller går",
+ "settings.say_arrivals.hint": "For de enheder, der følges i kontrolpanelet.",
+ "settings.say_internet": "Sig når internettet forsvinder og kommer igen"
+}

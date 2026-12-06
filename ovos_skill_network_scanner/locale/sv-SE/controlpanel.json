@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Säg det högt",
+ "settings.say_arrivals": "Säg när någon kommer hem eller går",
+ "settings.say_arrivals.hint": "För de enheter som följs i kontrollpanelen.",
+ "settings.say_internet": "Säg när internet försvinner och kommer tillbaka"
+}

@@ -1,0 +1,23 @@
+{
+  "skillMetadata": {
+    "sections": [
+      {
+        "name": "Out loud",
+        "fields": [
+          {
+            "name": "say_arrivals",
+            "type": "checkbox",
+            "label": "Say when someone comes home or leaves",
+            "value": "false"
+          },
+          {
+            "name": "say_internet",
+            "type": "checkbox",
+            "label": "Say when the internet goes and comes back",
+            "value": "true"
+          }
+        ]
+      }
+    ]
+  }
+}

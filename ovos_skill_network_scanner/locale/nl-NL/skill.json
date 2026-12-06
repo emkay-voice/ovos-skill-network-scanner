@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-network-scanner.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-network-scanner",
+  "package_name": "ovos-skill-network-scanner",
+  "pip_spec": "ovos-skill-network-scanner",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Netwerkscanner",
+  "description": "Wat er op je netwerk staat, wie er thuis is en of het internet werkt. Alles blijft op je eigen netwerk.",
+  "examples": [
+    "Scan het netwerk",
+    "Is de printer op het netwerk?",
+    "Wie is er thuis?",
+    "Is mama thuis?",
+    "Ligt het internet eruit?"
+  ],
+  "tags": [
+    "network",
+    "presence",
+    "internet",
+    "home",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-network-scanner/main/icon.png"
+}

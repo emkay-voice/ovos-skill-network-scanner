@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-network-scanner.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-network-scanner",
+  "package_name": "ovos-skill-network-scanner",
+  "pip_spec": "ovos-skill-network-scanner",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Sare-eskanerra",
+  "description": "Zer dagoen zure sarean, nor dagoen etxean eta internetek funtzionatzen duen. Dena zure sarean geratzen da.",
+  "examples": [
+    "Eskaneatu sarea",
+    "Inprimagailua sarean dago?",
+    "Nor dago etxean?",
+    "Ama etxean dago?",
+    "Internet erori da?"
+  ],
+  "tags": [
+    "network",
+    "presence",
+    "internet",
+    "home",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-network-scanner/main/icon.png"
+}

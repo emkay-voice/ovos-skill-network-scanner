@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-network-scanner.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-network-scanner",
+  "package_name": "ovos-skill-network-scanner",
+  "pip_spec": "ovos-skill-network-scanner",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Escáner de red",
+  "description": "Qué hay en tu red, quién está en casa y si funciona internet. Todo se queda en tu propia red.",
+  "examples": [
+    "Escanea la red",
+    "¿Está la impresora en la red?",
+    "¿Quién está en casa?",
+    "¿Está mamá en casa?",
+    "¿Se ha caído internet?"
+  ],
+  "tags": [
+    "network",
+    "presence",
+    "internet",
+    "home",
+    "emkay"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-network-scanner/main/icon.png"
+}

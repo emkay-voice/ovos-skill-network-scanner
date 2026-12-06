@@ -1,0 +1,6 @@
+{
+ "settings.section.Out loud": "Dir-ho en veu alta",
+ "settings.say_arrivals": "Avisar quan algú arriba a casa o marxa",
+ "settings.say_arrivals.hint": "Per als dispositius que se segueixen al tauler de control.",
+ "settings.say_internet": "Avisar quan internet cau i torna"
+}
