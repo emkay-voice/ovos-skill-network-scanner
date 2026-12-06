@@ -24,7 +24,10 @@ pip install ovos-skill-network-scanner ovos-PHAL-plugin-network-scanner
 ```
 
 A browser can't look at the network, so Emkay in a browser can't answer these
-on its own; without the plugin the skill says so.
+on its own: an Emkay that shares with Emkay Home borrows them from the house
+([peers](https://github.com/emkay-voice/ovos-PHAL-plugin-peers) –
+`ovos.netscan`, and someone coming home or leaving). Without the plugin
+anywhere, the skill says so.
 
 **Who is home** works from devices you choose to follow. Open **On the network**
 in the control panel, scan, press **Follow** on the phones and watches that go
