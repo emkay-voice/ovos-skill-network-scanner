@@ -1,7 +1,5 @@
 # <img src='icon.png' card_color='#2F6F4F' width='50' height='50' style='vertical-align:bottom'/> Network scanner
 
-> **Concept** – an idea being tried out: built, but not yet used day to day.
-> It may change a lot, or be dropped. Not in the Emkay store yet.
 
 What is on your network, who is home and whether the internet works – by
 voice, and said out loud when it happens. Everything stays on your own network.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-network-scanner"
-version = "0.1.0a1"
+version = "0.1.0"
 description = "What is on your network, who is home and whether the internet works - by voice, and said out loud when it happens. Everything stays on your own network"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -13,7 +13,7 @@ maintainers = [{name = "Andreas Lorensen"}]
 requires-python = ">=3.10"
 keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "network", "presence", "who-is-home", "internet", "emkay"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "License :: OSI Approved :: Apache Software License",
     "Intended Audience :: End Users/Desktop",
     "Programming Language :: Python :: 3",
