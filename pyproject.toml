@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-network-scanner"
-version = "0.1.0"
+version = "0.1.1"
 description = "What is on your network, who is home and whether the internet works - by voice, and said out loud when it happens. Everything stays on your own network"
 readme = "README.md"
 license = {text = "Apache-2.0"}

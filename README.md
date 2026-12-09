@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#2F6F4F' width='50' height='50' style='vertical-align:bottom'/> Network scanner
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-network-scanner/main/icon.png' card_color='#2F6F4F' width='50' height='50' style='vertical-align:bottom'/> Network scanner
 
 
 What is on your network, who is home and whether the internet works – by
