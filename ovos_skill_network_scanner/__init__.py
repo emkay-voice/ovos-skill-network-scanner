@@ -105,7 +105,8 @@ class NetworkScannerSkill(OVOSSkill):
                                   ("condition.parse", self.handle_when_condition),
                                   ("watch", self.handle_when_watch),
                                   ("unwatch", self.handle_when_unwatch),
-                                  ("condition.check", self.handle_when_check)):
+                                  ("condition.check", self.handle_when_check),
+                                  ("sources.describe", self.handle_when_describe)):
             self.add_event("ovos.when." + msg_type, handler)
         self.bus.emit(Message("ovos.when.source.ready", {"source": when_source.SOURCE}))
 
@@ -310,6 +311,18 @@ class NetworkScannerSkill(OVOSSkill):
         ok = people is not None and when_source.holds(message.data.get("condition") or {}, people)
         self.bus.emit(message.reply("ovos.when.condition.check.response",
                                     {"token": message.data.get("token"), "ok": ok}))
+
+    def handle_when_describe(self, message: Message):
+        """'What can you keep an eye on?' – only where the scanner runs, with the
+        name of someone it follows."""
+        people = self._people_quietly(message)
+        if people is None:
+            return
+        named, nameless = (when_source.phrases(message.data.get("lang") or self.lang).get("examples") or ["", ""])[:2]
+        name = next((p.get("name") for p in people if p.get("name")), None)
+        examples = [named.format(name=name), nameless] if name else [nameless]
+        self.bus.emit(message.reply("ovos.when.sources.describe.response", {
+            "token": message.data.get("token"), "source": when_source.SOURCE, "examples": [e for e in examples if e]}))
 
     def _triggered(self, event: str, person_id: Optional[str], name: Optional[str] = None):
         for rule_id, trigger in list(self.watched.items()):

@@ -26,5 +26,9 @@
   "nobody_home": [
    "ingen er hjemme"
   ]
- }
+ },
+ "examples": [
+  "når {name} kommer hjem",
+  "når noen kommer hjem"
+ ]
 }

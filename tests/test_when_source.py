@@ -91,3 +91,13 @@ def test_ready_when_started(talk):
         assert got == [{"source": "network-scanner"}]
     finally:
         skill.shutdown()
+
+
+def test_it_introduces_itself_with_a_name(talk):
+    got = answers(talk.bus, "ovos.when.sources.describe.response")
+    talk.bus.emit(Message("ovos.when.sources.describe", {"token": "d", "lang": "en-US"}))
+    assert got[-1]["examples"] == ["when someone comes home"]
+    follow_mum(talk)
+    talk.bus.emit(Message("ovos.when.sources.describe", {"token": "d", "lang": "da-DK"}))
+    assert got[-1] == {"token": "d", "source": "network-scanner",
+                       "examples": ["når Mum kommer hjem", "når nogen kommer hjem"]}

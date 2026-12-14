@@ -27,5 +27,9 @@
   "nobody_home": [
    "niemand thuis is"
   ]
- }
+ },
+ "examples": [
+  "als {name} thuiskomt",
+  "als er iemand thuiskomt"
+ ]
 }

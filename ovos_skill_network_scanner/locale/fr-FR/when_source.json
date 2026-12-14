@@ -29,5 +29,9 @@
   "nobody_home": [
    "personne n'est à la maison"
   ]
- }
+ },
+ "examples": [
+  "quand {name} rentre à la maison",
+  "quand quelqu'un rentre à la maison"
+ ]
 }

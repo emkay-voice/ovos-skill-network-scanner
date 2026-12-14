@@ -27,5 +27,9 @@
    "não está ninguém em casa",
    "ninguém está em casa"
   ]
- }
+ },
+ "examples": [
+  "quando {name} chegar a casa",
+  "quando alguém chegar a casa"
+ ]
 }
