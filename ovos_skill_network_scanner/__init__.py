@@ -226,12 +226,12 @@ class NetworkScannerSkill(OVOSSkill):
         return bool(value)
 
     def on_arrived(self, message: Message):
-        self._triggered("arrived", message.data.get("id"))
+        self._triggered("arrived", message.data.get("id"), message.data.get("name"))
         if self._on("say_arrivals", False):
             self.speak_dialog("arrived", {"name": message.data.get("name", "")})
 
     def on_left(self, message: Message):
-        self._triggered("left", message.data.get("id"))
+        self._triggered("left", message.data.get("id"), message.data.get("name"))
         if self._on("say_arrivals", False):
             self.speak_dialog("left", {"name": message.data.get("name", "")})
 
@@ -311,7 +311,8 @@ class NetworkScannerSkill(OVOSSkill):
         self.bus.emit(message.reply("ovos.when.condition.check.response",
                                     {"token": message.data.get("token"), "ok": ok}))
 
-    def _triggered(self, event: str, person_id: Optional[str]):
+    def _triggered(self, event: str, person_id: Optional[str], name: Optional[str] = None):
         for rule_id, trigger in list(self.watched.items()):
             if trigger.get("event") == event and trigger.get("id") in (None, person_id):
-                self.bus.emit(Message("ovos.when.triggered", {"rule_id": rule_id}))
+                # the name, so "remind her" becomes "Sofie – remember …"
+                self.bus.emit(Message("ovos.when.triggered", {"rule_id": rule_id, "name": name or ""}))
