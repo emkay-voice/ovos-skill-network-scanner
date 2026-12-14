@@ -1,0 +1,30 @@
+{
+ "triggers": {
+  "arrived": [
+   "{name} kommer hem"
+  ],
+  "left": [
+   "{name} går",
+   "{name} går hemifrån",
+   "{name} åker iväg"
+  ],
+  "anyone_arrived": [
+   "någon kommer hem"
+  ]
+ },
+ "conditions": {
+  "home": [
+   "{name} är hemma"
+  ],
+  "away": [
+   "{name} inte är hemma",
+   "{name} är inte hemma"
+  ],
+  "anyone_home": [
+   "någon är hemma"
+  ],
+  "nobody_home": [
+   "ingen är hemma"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "triggers": {
+  "arrived": [
+   "{name} kommer hjem",
+   "{name} er kommet hjem"
+  ],
+  "left": [
+   "{name} går",
+   "{name} går hjemmefra",
+   "{name} tager af sted",
+   "{name} forlader huset"
+  ],
+  "anyone_arrived": [
+   "nogen kommer hjem"
+  ]
+ },
+ "conditions": {
+  "home": [
+   "{name} er hjemme"
+  ],
+  "away": [
+   "{name} ikke er hjemme",
+   "{name} er ikke hjemme",
+   "{name} er ude"
+  ],
+  "anyone_home": [
+   "nogen er hjemme",
+   "der er nogen hjemme"
+  ],
+  "nobody_home": [
+   "ingen er hjemme",
+   "der ikke er nogen hjemme",
+   "der er ingen hjemme"
+  ]
+ }
+}

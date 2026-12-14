@@ -1,0 +1,33 @@
+{
+ "triggers": {
+  "arrived": [
+   "{name} rentre",
+   "{name} rentre à la maison",
+   "{name} arrive à la maison"
+  ],
+  "left": [
+   "{name} part",
+   "{name} sort",
+   "{name} quitte la maison"
+  ],
+  "anyone_arrived": [
+   "quelqu'un rentre"
+  ]
+ },
+ "conditions": {
+  "home": [
+   "{name} est à la maison"
+  ],
+  "away": [
+   "{name} n'est pas à la maison",
+   "{name} est absent",
+   "{name} est absente"
+  ],
+  "anyone_home": [
+   "quelqu'un est à la maison"
+  ],
+  "nobody_home": [
+   "personne n'est à la maison"
+  ]
+ }
+}

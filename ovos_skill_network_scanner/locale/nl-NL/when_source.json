@@ -1,0 +1,31 @@
+{
+ "triggers": {
+  "arrived": [
+   "{name} thuiskomt",
+   "{name} komt thuis"
+  ],
+  "left": [
+   "{name} weggaat",
+   "{name} gaat weg"
+  ],
+  "anyone_arrived": [
+   "iemand thuiskomt"
+  ]
+ },
+ "conditions": {
+  "home": [
+   "{name} thuis is",
+   "{name} is thuis"
+  ],
+  "away": [
+   "{name} niet thuis is",
+   "{name} is niet thuis"
+  ],
+  "anyone_home": [
+   "iemand thuis is"
+  ],
+  "nobody_home": [
+   "niemand thuis is"
+  ]
+ }
+}

@@ -9,6 +9,9 @@ and speaks - OVOS style, so the device part can run where the network is
 It can also say it out loud when a followed device comes home or leaves, and
 when the internet goes and comes back (``ovos.presence.*``,
 ``ovos.internet.*``) - turned on in the skill's settings.
+
+And it is the source for rules about who is home, said to ovos-skill-when:
+"when Sofie comes home, remind her to take the dog out" (when_source.py).
 """
 from __future__ import annotations
 
@@ -18,6 +21,8 @@ from typing import Optional
 from ovos_bus_client.message import Message
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
+
+from . import when_source
 
 ASK_TIMEOUT = 5
 SCAN_TIMEOUT = 40          # mDNS listens a few seconds, the sweep pings a whole /24
@@ -94,6 +99,15 @@ class NetworkScannerSkill(OVOSSkill):
         self.add_event("ovos.internet.lost", self.on_internet_lost)
         self.add_event("ovos.internet.back", self.on_internet_back)
         self.add_event("ovos.netscan.device.new", self.on_new_device)
+        # a source for rules said to ovos-skill-when
+        self.watched: dict[str, dict] = {}
+        for msg_type, handler in (("trigger.parse", self.handle_when_trigger),
+                                  ("condition.parse", self.handle_when_condition),
+                                  ("watch", self.handle_when_watch),
+                                  ("unwatch", self.handle_when_unwatch),
+                                  ("condition.check", self.handle_when_check)):
+            self.add_event("ovos.when." + msg_type, handler)
+        self.bus.emit(Message("ovos.when.source.ready", {"source": when_source.SOURCE}))
 
     # ---- asking the plugin ---------------------------------------------------------------
     def _ask(self, message: Message, what: str, data: Optional[dict] = None,
@@ -212,10 +226,12 @@ class NetworkScannerSkill(OVOSSkill):
         return bool(value)
 
     def on_arrived(self, message: Message):
+        self._triggered("arrived", message.data.get("id"))
         if self._on("say_arrivals", False):
             self.speak_dialog("arrived", {"name": message.data.get("name", "")})
 
     def on_left(self, message: Message):
+        self._triggered("left", message.data.get("id"))
         if self._on("say_arrivals", False):
             self.speak_dialog("left", {"name": message.data.get("name", "")})
 
@@ -231,3 +247,71 @@ class NetworkScannerSkill(OVOSSkill):
     def on_new_device(self, message: Message):
         # the plugin only sends this when "tell me about new devices" is turned on there
         self.speak_dialog("new_device", {"name": message.data.get("label", "")})
+
+    # ---- a source for rules (ovos-skill-when) ------------------------------------------------
+    def _people_quietly(self, message: Message) -> Optional[list]:
+        """The followed people, without saying anything when no plugin answers."""
+        reply = self.bus.wait_for_response(message.forward("ovos.netscan.presence.get", {}),
+                                           "ovos.netscan.presence.get.response", 1.0)
+        return reply.data.get("devices", []) if reply else None
+
+    def handle_when_trigger(self, message: Message):
+        """'<name> comes home', '<name> leaves', 'someone comes home'."""
+        templates = when_source.phrases(message.data.get("lang") or self.lang).get("triggers", {})
+        people = None
+        for i, text in enumerate(message.data.get("candidates") or []):
+            found = when_source.read(text, templates)
+            if not found:
+                continue
+            what, name = found
+            person = None
+            if name is not None:
+                if people is None:
+                    people = self._people_quietly(message) or []
+                person = find_person(people, name)
+                if person is None:
+                    continue            # not someone the scanner follows
+            self.bus.emit(message.reply("ovos.when.trigger.parse.response", {
+                "token": message.data.get("token"), "source": when_source.SOURCE, "index": i,
+                "trigger": {"event": "arrived" if what.endswith("arrived") else "left",
+                            "id": person["id"] if person else None},
+                "describe": text}))
+
+    def handle_when_condition(self, message: Message):
+        """'<name> is home', '<name> is not home', 'nobody is home', 'someone is home'."""
+        text = message.data.get("text") or ""
+        found = when_source.read(text, when_source.phrases(message.data.get("lang") or self.lang)
+                                 .get("conditions", {}))
+        if not found:
+            return
+        what, name = found
+        person = None
+        if name is not None:
+            person = find_person(self._people_quietly(message) or [], name)
+            if person is None:
+                return
+        self.bus.emit(message.reply("ovos.when.condition.parse.response", {
+            "token": message.data.get("token"), "text": text, "source": when_source.SOURCE,
+            "condition": {"id": person["id"] if person else None, "home": what in ("home", "anyone_home")},
+            "describe": text}))
+
+    def handle_when_watch(self, message: Message):
+        if message.data.get("source") == when_source.SOURCE and message.data.get("rule_id"):
+            self.watched[message.data["rule_id"]] = dict(message.data.get("trigger") or {})
+
+    def handle_when_unwatch(self, message: Message):
+        if message.data.get("source") == when_source.SOURCE:
+            self.watched.pop(message.data.get("rule_id"), None)
+
+    def handle_when_check(self, message: Message):
+        if message.data.get("source") != when_source.SOURCE:
+            return
+        people = self._people_quietly(message)
+        ok = people is not None and when_source.holds(message.data.get("condition") or {}, people)
+        self.bus.emit(message.reply("ovos.when.condition.check.response",
+                                    {"token": message.data.get("token"), "ok": ok}))
+
+    def _triggered(self, event: str, person_id: Optional[str]):
+        for rule_id, trigger in list(self.watched.items()):
+            if trigger.get("event") == event and trigger.get("id") in (None, person_id):
+                self.bus.emit(Message("ovos.when.triggered", {"rule_id": rule_id}))
