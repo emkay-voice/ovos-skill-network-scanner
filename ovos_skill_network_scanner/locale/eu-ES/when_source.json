@@ -1,0 +1,29 @@
+{
+ "triggers": {
+  "arrived": [
+   "{name} etxera iristen denean",
+   "{name} etxera dator"
+  ],
+  "left": [
+   "{name} joaten denean",
+   "{name} badoa"
+  ],
+  "anyone_arrived": [
+   "norbait etxera iristen denean"
+  ]
+ },
+ "conditions": {
+  "home": [
+   "{name} etxean dago"
+  ],
+  "away": [
+   "{name} ez dago etxean"
+  ],
+  "anyone_home": [
+   "norbait etxean dago"
+  ],
+  "nobody_home": [
+   "ez dago inor etxean"
+  ]
+ }
+}

@@ -38,6 +38,10 @@ The plugin also tells the bus when someone comes home or leaves and when the
 internet goes and comes back – so [Emkay Blocks](https://blocks.emkay.ai) can
 start from it: *when Mum comes home, say welcome and turn on the light*.
 
+## Rules about who is home
+
+With [ovos-skill-when](https://github.com/emkay-voice/ovos-skill-when), who is home can start things: *"when Sofie comes home, remind her to take the dog out"*, *"next time Mum leaves, turn off the lights"*, *"when the front door opens and nobody is home, …"*. This skill reads that part of the sentence – a person the scanner follows, or anyone – watches it, and tells ovos-skill-when when it happens (`ovos.when.*`, see its README). The phrasings are each language's `when_source.json`.
+
 ## Settings
 
 In the control panel, under the skill's settings:
