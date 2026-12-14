@@ -32,5 +32,9 @@
    "der ikke er nogen hjemme",
    "der er ingen hjemme"
   ]
- }
+ },
+ "examples": [
+  "når {name} kommer hjem",
+  "når nogen kommer hjem"
+ ]
 }

@@ -27,5 +27,9 @@
    "no hi ha ningú a casa",
    "ningú és a casa"
   ]
- }
+ },
+ "examples": [
+  "quan {name} arribi a casa",
+  "quan algú arribi a casa"
+ ]
 }

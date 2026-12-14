@@ -38,5 +38,9 @@
    "no one is home",
    "nobody's home"
   ]
- }
+ },
+ "examples": [
+  "when {name} comes home",
+  "when someone comes home"
+ ]
 }

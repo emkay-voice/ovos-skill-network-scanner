@@ -72,6 +72,27 @@ TEXTS = {
                ["norbait etxean dago"], ["ez dago inor etxean"]),
 }
 
+# what "what can you keep an eye on?" says (ovos.when.sources.describe): the
+# first with a followed person's name, the second when nobody has a name
+EXAMPLES = {
+    "en-US": ["when {name} comes home", "when someone comes home"],
+    "da-DK": ["når {name} kommer hjem", "når nogen kommer hjem"],
+    "sv-SE": ["när {name} kommer hem", "när någon kommer hem"],
+    "nb-NO": ["når {name} kommer hjem", "når noen kommer hjem"],
+    "de-DE": ["wenn {name} nach Hause kommt", "wenn jemand nach Hause kommt"],
+    "nl-NL": ["als {name} thuiskomt", "als er iemand thuiskomt"],
+    "fr-FR": ["quand {name} rentre à la maison", "quand quelqu'un rentre à la maison"],
+    "es-ES": ["cuando {name} llegue a casa", "cuando alguien llegue a casa"],
+    "ca-ES": ["quan {name} arribi a casa", "quan algú arribi a casa"],
+    "gl-ES": ["cando {name} chegue a casa", "cando alguén chegue a casa"],
+    "pt-PT": ["quando {name} chegar a casa", "quando alguém chegar a casa"],
+    "pt-BR": ["quando {name} chegar em casa", "quando alguém chegar em casa"],
+    "it-IT": ["quando {name} torna a casa", "quando qualcuno torna a casa"],
+    "eu-ES": ["{name} etxera iristen denean", "norbait etxera iristen denean"],
+}
+for _lang, _examples in EXAMPLES.items():
+    TEXTS[_lang]["examples"] = _examples
+
 if __name__ == "__main__":
     for lang, texts in TEXTS.items():
         folder = ROOT / lang

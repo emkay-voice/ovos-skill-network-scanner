@@ -28,5 +28,9 @@
    "niemand zu hause ist",
    "keiner zu hause ist"
   ]
- }
+ },
+ "examples": [
+  "wenn {name} nach Hause kommt",
+  "wenn jemand nach Hause kommt"
+ ]
 }

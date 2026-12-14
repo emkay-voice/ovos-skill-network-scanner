@@ -25,5 +25,9 @@
   "nobody_home": [
    "ez dago inor etxean"
   ]
- }
+ },
+ "examples": [
+  "{name} etxera iristen denean",
+  "norbait etxera iristen denean"
+ ]
 }
