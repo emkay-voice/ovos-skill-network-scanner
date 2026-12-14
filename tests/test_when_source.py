@@ -63,6 +63,7 @@ def test_watched_and_triggered(talk):
     assert fired == []
     talk.bus.emit(Message("ovos.presence.arrived", {"id": got[0]["trigger"]["id"], "name": "Mum"}))
     assert sorted(f["rule_id"] for f in fired) == ["r1", "r2"]
+    assert {f["name"] for f in fired} == {"Mum"}
     talk.bus.emit(Message("ovos.when.unwatch", {"rule_id": "r1", "source": "network-scanner"}))
     talk.bus.emit(Message("ovos.presence.arrived", {"id": "someone-else", "name": "Dad"}))
     assert [f["rule_id"] for f in fired][2:] == ["r2"]
