@@ -10,16 +10,16 @@ emits:
     when: answers ovos.when.condition.check
     data: '{ok, token}'
   ovos.when.condition.parse.response:
-    when: '''<name> is home'', ''<name> is not home'', ''nobody is home'', ''someone is home'''
+    when: reads a presence condition ("<name> is home", "nobody is home")
     data: '{condition, describe, source, text, token}'
   ovos.when.source.ready:
     when: at start – tells Planlagt (ovos-skill-when) it is a source of events, so it hears again what to watch
     data: '{source}'
   ovos.when.sources.describe.response:
-    when: '''What can you keep an eye on?'' – only where the scanner runs, with the name of someone it follows'
+    when: answers what it can watch – with the names of the people it follows
     data: '{examples, source, token}'
   ovos.when.trigger.parse.response:
-    when: '''<name> comes home'', ''<name> leaves'', ''someone comes home'''
+    when: reads a presence trigger ("<name> comes home", "someone comes home")
     data: '{describe, index, source, token, trigger}'
   ovos.when.triggered:
     when: something a rule waits for happened – tells Planlagt
