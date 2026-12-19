@@ -1,0 +1,53 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.netscan.presence.get:
+    when: the followed people, without saying anything when no plugin answers
+  ovos.netscan.{what}:
+    when: A question to the plugin; None (and said so) when no plugin answers here
+  ovos.when.condition.check.response:
+    when: answers ovos.when.condition.check
+    data: '{ok, token}'
+  ovos.when.condition.parse.response:
+    when: '''<name> is home'', ''<name> is not home'', ''nobody is home'', ''someone is home'''
+    data: '{condition, describe, source, text, token}'
+  ovos.when.source.ready:
+    when: at start – tells Planlagt (ovos-skill-when) it is a source of events, so it hears again what to watch
+    data: '{source}'
+  ovos.when.sources.describe.response:
+    when: '''What can you keep an eye on?'' – only where the scanner runs, with the name of someone it follows'
+    data: '{examples, source, token}'
+  ovos.when.trigger.parse.response:
+    when: '''<name> comes home'', ''<name> leaves'', ''someone comes home'''
+    data: '{describe, index, source, token, trigger}'
+  ovos.when.triggered:
+    when: something a rule waits for happened – tells Planlagt
+    data: '{name, rule_id}'
+listens:
+  ovos.internet.back:
+    does: says the internet is back, when it is set to
+  ovos.internet.lost:
+    does: says the internet is gone, when it is set to – and is a source for Planlagt's rules
+  ovos.netscan.device.new:
+    does: says a new device turned up on the LAN, when it is set to
+  ovos.netscan.presence.get.response:
+    does: the answer to ovos.netscan.presence.get, which it asked
+  ovos.netscan.{what}.response:
+    does: the answer to ovos.netscan.{what}, which it asked
+  ovos.presence.arrived:
+    does: says who came home, when it is set to
+  ovos.presence.left:
+    does: says who left, when it is set to
+  ovos.when.condition.check:
+    does: answers whether a rule's condition holds now
+  ovos.when.condition.parse:
+    does: reads an "if …" part of a rule, when it is about what this source knows
+  ovos.when.sources.describe:
+    does: answers with what it can watch, with examples the way a user would say them
+  ovos.when.trigger.parse:
+    does: reads the "when …" part of a rule, when it is about what this source watches
+  ovos.when.unwatch:
+    does: stops watching for a rule's trigger
+  ovos.when.watch:
+    does: starts watching for a rule's trigger
