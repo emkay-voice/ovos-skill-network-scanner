@@ -19,7 +19,10 @@ import ovos_skill_network_scanner as pkg  # noqa: E402
 from ovos_skill_network_scanner import find_device, find_person, spoken_name  # noqa: E402
 
 SKILL_ID = "ovos-skill-network-scanner.emkay-voice"
-LANGS = sorted(p.name for p in (PACKAGE / "locale").iterdir() if p.is_dir())
+#: Emkay's languages (emkay-voice/design's languages.json) have every text. Other
+#: languages come one file at a time from OVOS Localize, so they may be partial.
+LANGS = ["ca-ES", "da-DK", "de-DE", "en-US", "es-ES", "eu-ES", "fr-FR", "gl-ES", "it-IT", "nb-NO", "nl-NL",
+         "pt-BR", "pt-PT", "sv-SE"]
 MUM = "AA:BB:CC:00:00:01"
 
 
@@ -67,7 +70,6 @@ def test_a_person_found_by_name():
 
 def test_every_language_has_the_same_files_and_fields():
     first = sorted(f.name for f in (PACKAGE / "locale" / LANGS[0]).iterdir())
-    assert len(LANGS) == 14
     fields = lambda p: sorted(set(re.findall(r"\{(\w+)\}", p.read_text())))
     for lang in LANGS[1:]:
         files = sorted(f.name for f in (PACKAGE / "locale" / lang).iterdir())
